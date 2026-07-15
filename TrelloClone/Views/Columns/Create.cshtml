@@ -1,0 +1,13 @@
+﻿@model Column
+
+<h2>New Column for "@ViewBag.BoardName"</h2>
+
+<form asp-action="Create" asp-route-boardId="@ViewBag.BoardId" method="post">
+    <div class="mb-3">
+        <label asp-for="Name" class="form-label"></label>
+        <input asp-for="Name" class="form-control" placeholder="e.g. To Do" />
+        <span asp-validation-for="Name" class="text-danger"></span>
+    </div>
+    <button type="submit" class="btn btn-primary">Create</button>
+    <a asp-controller="Boards" asp-action="Details" asp-route-id="@ViewBag.BoardId" class="btn btn-secondary">Cancel</a>
+</form>
